@@ -144,7 +144,7 @@ class CallkitConnection(
      */
     fun markDeclined(context: Context) {
         Log.d(TAG, "markDeclined id=$callId")
-        triggerDeclineRecovery(context)
+//        triggerDeclineRecovery(context)
         // [H' fix 2026-05-05 v2] Delay finishWithCause so the self-managed
         // call stays RINGING long enough for:
         //   1. MainActivity to bootstrap the main FlutterEngine (~100ms).
@@ -160,10 +160,11 @@ class CallkitConnection(
         // The notification is already dismissed by the BroadcastReceiver
         // path, so the user sees no UI artifact — only the system-level
         // call state lingers briefly while Dart finishes wiring.
-        Handler(Looper.getMainLooper()).postDelayed({
-            Log.d(TAG, "[H' fix] delayed finishWithCause id=$callId")
-            finishWithCause(DisconnectCause.REJECTED)
-        }, 3000L)
+//        Handler(Looper.getMainLooper()).postDelayed({
+//            Log.d(TAG, "[H' fix] delayed finishWithCause id=$callId")
+//            finishWithCause(DisconnectCause.REJECTED)
+//        }, 3000L)
+        finishWithCause(DisconnectCause.REJECTED)
     }
 
     /**
